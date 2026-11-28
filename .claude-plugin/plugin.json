@@ -1,0 +1,6 @@
+{
+  "name": "cuelume-windows",
+  "version": "0.1.0",
+  "author": { "name": "Cuelume Windows contributors" },
+  "description": "Cuelume completion and permission sounds for Claude Code on Windows."
+}
