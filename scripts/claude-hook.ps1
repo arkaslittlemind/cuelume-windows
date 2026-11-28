@@ -26,9 +26,9 @@ try {
             try {
                 $started = [long][IO.File]::ReadAllText($claimed)
                 $elapsed = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - $started
-                if (!$hook.stop_hook_active -and $elapsed -ge 10000 -and (Get-CuelumeTheme) -ne 'off') {
-                    $arguments = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{0}/cuelume.ps1" -Cue ready' -f $PSScriptRoot
-                    Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $arguments -WindowStyle Hidden
+                if (!$hook.stop_hook_active -and $elapsed -ge 10000) {
+                    # Play in this process: Claude Code can end processes a hook leaves behind.
+                    Invoke-CuelumeSound ready
                 }
             }
             finally { [IO.File]::Delete($claimed) }
